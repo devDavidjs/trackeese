@@ -1,0 +1,306 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "habits": "Habits",
+    "categories": "Categories",
+    "stats": "Statistics",
+    "goals": "Goals",
+    "settings": "Settings",
+    "collapse": "Collapse",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
+  },
+  "common": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "create": "Create",
+    "creating": "Creating…",
+    "edit": "Edit",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "loading": "Loading…",
+    "active": "Active",
+    "completed": "Completed",
+    "failed": "Failed",
+    "new": "New",
+    "switch": "Switch",
+    "confirm": "Confirm",
+    "learnMore": "Learn more",
+    "noData": "No data",
+    "search": "Search…",
+    "optional": "Optional",
+    "required": "Required",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysLeft": "{count}d left",
+    "daysOverdue": "Overdue",
+    "dueToday": "Due today",
+    "level": "Level {level}",
+    "xp": "{xp} XP",
+    "best": "best",
+    "current": "current",
+    "last": "Last"
+  },
+  "auth": {
+    "appTagline": "Build habits. Stay consistent.",
+    "chooseProfile": "Choose your profile",
+    "chooseProfileDesc": "Who's tracking today?",
+    "continue": "Continue",
+    "newProfile": "New profile",
+    "createProfile": "Create profile",
+    "creating": "Creating…",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "signOut": "Switch profile"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "greeting": "Good {period}, {name}!",
+    "greetingPeriods": {
+      "morning": "morning",
+      "afternoon": "afternoon",
+      "evening": "evening"
+    },
+    "today": {
+      "title": "Today's Habits",
+      "empty": "No habits scheduled for today",
+      "emptyDesc": "Create some habits to start tracking your progress.",
+      "allDone": "All done! 🎉",
+      "progress": "{completed}/{total}"
+    },
+    "stats": {
+      "allTimeRate": "All-time rate",
+      "allTimeRateSub": "{completed} / {total} logs",
+      "currentStreak": "Current streak",
+      "currentStreakSub": "best ever: {best}d",
+      "activeHabits": "Active habits",
+      "activeHabitsSub": "not archived",
+      "totalXp": "Total XP",
+      "level": "Level {level}"
+    }
+  },
+  "habits": {
+    "title": "Habits",
+    "activeCount": "{count} active",
+    "newHabit": "New habit",
+    "editHabit": "Edit habit",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "frequency": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "custom": "Custom"
+    },
+    "days": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "form": {
+      "name": "Habit name",
+      "namePlaceholder": "e.g. Morning run",
+      "description": "Description",
+      "descriptionPlaceholder": "What is this habit about? (optional)",
+      "icon": "Icon",
+      "color": "Color",
+      "frequency": "Frequency",
+      "customDays": "On which days?",
+      "target": "Target",
+      "targetHint": "times per session",
+      "unit": "Unit",
+      "unitPlaceholder": "times, pages, minutes…",
+      "category": "Category",
+      "noCategory": "No category",
+      "createHabit": "Create habit",
+      "saveChanges": "Save changes"
+    },
+    "actions": {
+      "markComplete": "Mark complete",
+      "markIncomplete": "Mark incomplete",
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "edit": "Edit",
+      "archive": "Archive",
+      "unarchive": "Unarchive",
+      "delete": "Delete",
+      "confirmDelete": "Delete this habit?"
+    },
+    "empty": {
+      "title": "No habits yet",
+      "description": "Create your first habit to start building a routine.",
+      "activeEmpty": "No active habits.",
+      "archivedEmpty": "No archived habits."
+    },
+    "streak": {
+      "days": "{count}d streak"
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "newCategory": "New category",
+    "editCategory": "Edit category",
+    "form": {
+      "name": "Category name",
+      "namePlaceholder": "e.g. Health",
+      "icon": "Icon",
+      "color": "Color",
+      "createCategory": "Create category",
+      "saveChanges": "Save changes"
+    },
+    "stats": {
+      "habits": "{count} habit",
+      "habitsPlural": "{count} habits",
+      "completion": "completion rate",
+      "logs": "{completed}/{total} logs"
+    },
+    "empty": {
+      "title": "No categories yet",
+      "description": "Group your habits by category to stay organised."
+    },
+    "uncategorized": "Uncategorized"
+  },
+  "stats": {
+    "title": "Statistics",
+    "heatmap": {
+      "title": "Activity Heatmap",
+      "completions": "{count} completions in the last year",
+      "overall": "{rate}% overall",
+      "less": "Less",
+      "more": "More",
+      "noHabits": "No habits due",
+      "habitsCompleted": "{completed}/{total} habits completed",
+      "completion": "{rate}% completion"
+    },
+    "trend": {
+      "title": "Habit Trend",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "noHabits": "Add some habits to see trends.",
+      "completed": "{completed}/{total} completed",
+      "rate": "{rate}% rate"
+    },
+    "category": {
+      "title": "By Category",
+      "noCategories": "No categories yet."
+    },
+    "streaks": {
+      "title": "Streak Leaderboard",
+      "empty": "No streak data yet. Start completing habits!",
+      "current": "current",
+      "best": "best",
+      "last": "Last:"
+    },
+    "overview": {
+      "allTimeRate": "All-time rate",
+      "currentStreak": "Current streak",
+      "activeHabits": "Active habits",
+      "totalXp": "Total XP"
+    }
+  },
+  "goals": {
+    "title": "Goals",
+    "activeCount": "{count} active",
+    "newGoal": "New goal",
+    "tabs": {
+      "active": "Active",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "form": {
+      "title": "New goal",
+      "habit": "Habit",
+      "habitRequired": "Habit is required",
+      "targetValue": "Target completions",
+      "targetValueHint": "How many times the habit must be completed to reach this goal.",
+      "targetDate": "Deadline",
+      "createGoal": "Create goal",
+      "creating": "Creating…",
+      "noHabits": "Add at least one habit first."
+    },
+    "card": {
+      "completions": "{current}/{target} completions",
+      "pctComplete": "{pct}% complete",
+      "due": "Due: {date}",
+      "markComplete": "✓ Mark complete",
+      "delete": "Delete",
+      "cancel": "Cancel"
+    },
+    "status": {
+      "active": "Active",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "empty": {
+      "active": "No active goals yet. Create one to stay motivated!",
+      "completed": "No completed goals yet. Keep going!",
+      "failed": "No failed goals. Great job staying on track!",
+      "addGoal": "+ New goal"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "profile": "Profile",
+      "profiles": "Profiles",
+      "data": "Data",
+      "language": "Language"
+    },
+    "profile": {
+      "avatar": "Avatar",
+      "name": "Name",
+      "color": "Profile color",
+      "weekStart": "Week starts on",
+      "monday": "Monday",
+      "sunday": "Sunday",
+      "theme": "Theme",
+      "themeAuto": "Auto",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "save": "Save settings",
+      "saving": "Saving…"
+    },
+    "profiles": {
+      "active": "Active",
+      "switch": "Switch",
+      "addProfile": "Add profile",
+      "newProfile": "New profile",
+      "create": "Create",
+      "creating": "Creating…",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "namePlaceholder": "Profile name",
+      "switched": "Profile switched",
+      "created": "Profile created!",
+      "deleted": "Profile deleted",
+      "cannotDelete": "Cannot delete the active profile"
+    },
+    "language": {
+      "label": "Interface language",
+      "en": "English",
+      "fr": "Français",
+      "saved": "Language updated!"
+    },
+    "export": {
+      "title": "Export data",
+      "description": "Download all habits, logs, goals as JSON",
+      "success": "Backup downloaded!"
+    },
+    "import": {
+      "title": "Import data",
+      "description": "Restore from a Trackeese JSON backup (replaces current data)",
+      "warning": "⚠️ Import will overwrite all current habits, logs, and goals for this profile.",
+      "success": "Data imported! Refreshing…",
+      "invalidFile": "Invalid JSON file"
+    }
+  }
+}

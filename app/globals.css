@@ -1,26 +1,213 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Typography ─────────────────────────────────────── */
+  /* --font-sans resolves to the Inter CSS variable set by next/font */
+  --font-sans: var(--font-sans);
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  --font-heading: var(--font-sans);
+
+  /* ── Color tokens → CSS vars ────────────────────────── */
+  --color-background:            var(--background);
+  --color-foreground:            var(--foreground);
+  --color-card:                  var(--card);
+  --color-card-foreground:       var(--card-foreground);
+  --color-popover:               var(--popover);
+  --color-popover-foreground:    var(--popover-foreground);
+  --color-primary:               var(--primary);
+  --color-primary-foreground:    var(--primary-foreground);
+  --color-secondary:             var(--secondary);
+  --color-secondary-foreground:  var(--secondary-foreground);
+  --color-muted:                 var(--muted);
+  --color-muted-foreground:      var(--muted-foreground);
+  --color-accent:                var(--accent);
+  --color-accent-foreground:     var(--accent-foreground);
+  --color-destructive:           var(--destructive);
+  --color-border:                var(--border);
+  --color-input:                 var(--input);
+  --color-ring:                  var(--ring);
+  --color-chart-1:               var(--chart-1);
+  --color-chart-2:               var(--chart-2);
+  --color-chart-3:               var(--chart-3);
+  --color-chart-4:               var(--chart-4);
+  --color-chart-5:               var(--chart-5);
+  --color-sidebar:               var(--sidebar);
+  --color-sidebar-foreground:    var(--sidebar-foreground);
+  --color-sidebar-primary:       var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:        var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:        var(--sidebar-border);
+  --color-sidebar-ring:          var(--sidebar-ring);
+
+  /* ── Radius scale ───────────────────────────────────── */
+  --radius-sm:  calc(var(--radius) * 0.5);
+  --radius-md:  calc(var(--radius) * 0.75);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ═══════════════════════════════════════════════════════
+   LIGHT MODE
+   Primary: Indigo — matches the default habit/category
+   color (#6366f1) for visual coherence across the UI.
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* Backgrounds */
+  --background:          oklch(0.985 0.004 264);   /* very subtle cool-white */
+  --foreground:          oklch(0.13  0.012 264);   /* near-black, blue-tinted */
+  --card:                oklch(1     0     0);
+  --card-foreground:     oklch(0.13  0.012 264);
+  --popover:             oklch(1     0     0);
+  --popover-foreground:  oklch(0.13  0.012 264);
+
+  /* Primary — Indigo 500 (#6366f1) */
+  --primary:             oklch(0.585 0.233 272);
+  --primary-foreground:  oklch(1     0     0);
+
+  /* Secondary / Muted */
+  --secondary:           oklch(0.955 0.008 264);
+  --secondary-foreground:oklch(0.32  0.02  264);
+  --muted:               oklch(0.955 0.008 264);
+  --muted-foreground:    oklch(0.50  0.02  264);
+  --accent:              oklch(0.945 0.015 272);
+  --accent-foreground:   oklch(0.32  0.02  264);
+
+  /* Semantic */
+  --destructive:         oklch(0.577 0.245 27.3);
+  --border:              oklch(0.90  0.008 264);
+  --input:               oklch(0.90  0.008 264);
+  --ring:                oklch(0.585 0.233 272);
+
+  /* Chart palette (indigo → violet → sky → emerald → amber) */
+  --chart-1: oklch(0.585 0.233 272);
+  --chart-2: oklch(0.640 0.218 295);
+  --chart-3: oklch(0.600 0.200 210);
+  --chart-4: oklch(0.620 0.190 160);
+  --chart-5: oklch(0.700 0.180 60);
+
+  /* Radius — 0.75 rem base for a friendly, modern feel */
+  --radius: 0.75rem;
+
+  /* Sidebar — slightly off-white */
+  --sidebar:                      oklch(0.975 0.006 264);
+  --sidebar-foreground:           oklch(0.13  0.012 264);
+  --sidebar-primary:              oklch(0.585 0.233 272);
+  --sidebar-primary-foreground:   oklch(1     0     0);
+  --sidebar-accent:               oklch(0.945 0.015 272);
+  --sidebar-accent-foreground:    oklch(0.32  0.02  264);
+  --sidebar-border:               oklch(0.90  0.008 264);
+  --sidebar-ring:                 oklch(0.585 0.233 272);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DARK MODE
+   Cool blue-gray (similar to Linear / GitHub dark) —
+   much easier on the eyes than pure neutral gray.
+   ═══════════════════════════════════════════════════════ */
+.dark {
+  --background:          oklch(0.125 0.018 264);
+  --foreground:          oklch(0.96  0.006 264);
+  --card:                oklch(0.175 0.018 264);
+  --card-foreground:     oklch(0.96  0.006 264);
+  --popover:             oklch(0.175 0.018 264);
+  --popover-foreground:  oklch(0.96  0.006 264);
+
+  /* Primary — lighter indigo for dark mode legibility */
+  --primary:             oklch(0.665 0.22  271);
+  --primary-foreground:  oklch(0.125 0.018 264);
+
+  --secondary:           oklch(0.235 0.018 264);
+  --secondary-foreground:oklch(0.96  0.006 264);
+  --muted:               oklch(0.235 0.018 264);
+  --muted-foreground:    oklch(0.63  0.015 264);
+  --accent:              oklch(0.245 0.025 272);
+  --accent-foreground:   oklch(0.96  0.006 264);
+
+  --destructive:         oklch(0.704 0.191 22.2);
+  --border:              oklch(1     0     0   / 9%);
+  --input:               oklch(1     0     0   / 12%);
+  --ring:                oklch(0.665 0.22  271);
+
+  --chart-1: oklch(0.665 0.22  271);
+  --chart-2: oklch(0.700 0.20  295);
+  --chart-3: oklch(0.640 0.18  210);
+  --chart-4: oklch(0.660 0.18  160);
+  --chart-5: oklch(0.740 0.17  60);
+
+  --sidebar:                      oklch(0.155 0.018 264);
+  --sidebar-foreground:           oklch(0.96  0.006 264);
+  --sidebar-primary:              oklch(0.665 0.22  271);
+  --sidebar-primary-foreground:   oklch(0.125 0.018 264);
+  --sidebar-accent:               oklch(0.245 0.025 272);
+  --sidebar-accent-foreground:    oklch(0.96  0.006 264);
+  --sidebar-border:               oklch(1     0     0   / 9%);
+  --sidebar-ring:                 oklch(0.665 0.22  271);
+}
+
+/* ═══════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans;
+    /* Crisp subpixel rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01", "ss03"; /* Inter optical features */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 0.9375rem; /* 15px — slightly larger than Tailwind's 14px default */
+    line-height: 1.6;
+  }
+
+  /* Heading hierarchy — tight tracking, heavier weight */
+  h1, h2, h3, h4, h5, h6 {
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  h1 { @apply text-2xl font-bold; }
+  h2 { @apply text-xl  font-semibold; }
+  h3 { @apply text-lg  font-semibold; }
+
+  /* Selection color matches primary — rgba for broad browser compat */
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.2);
+  }
+  .dark ::selection {
+    background-color: rgba(99, 102, 241, 0.35);
+  }
+
+  /* Subtle focus ring everywhere */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring rounded-sm;
+  }
+
+  /* Scrollbar — thin and matching the theme */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.80 0.01 264);
+    border-radius: 9999px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: oklch(0.32 0.015 264);
+  }
 }

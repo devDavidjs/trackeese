@@ -1,0 +1,115 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../app/generated/prisma"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  name      String
+  avatar    String   @default("🙂")
+  color     String   @default("#6366f1")
+  createdAt DateTime @default(now())
+  settings  String   @default("{}") // JSON: { weekStartDay, defaultView, theme }
+  xp        Int      @default(0)
+  level     Int      @default(1)
+
+  categories Category[]
+  habits     Habit[]
+  goals      Goal[]
+
+  @@map("profiles")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  icon      String   @default("📁")
+  color     String   @default("#6366f1")
+  createdAt DateTime @default(now())
+
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  habits Habit[]
+
+  @@map("categories")
+}
+
+model Habit {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  frequency   String   @default("daily") // daily | weekly | custom
+  customDays  String?  // JSON array: [0,1,2,3,4] (0=Sun)
+  targetCount Int      @default(1)
+  unit        String   @default("times")
+  color       String   @default("#6366f1")
+  icon        String   @default("✅")
+  isArchived  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  logs   HabitLog[]
+  goals  Goal[]
+  streak Streak?
+
+  @@map("habits")
+}
+
+model HabitLog {
+  id        String   @id @default(cuid())
+  date      String   // ISO date YYYY-MM-DD — one log per habit per day
+  completed Boolean  @default(false)
+  value     Int      @default(0)
+  note      String?
+  createdAt DateTime @default(now())
+
+  habitId String
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+  @@map("habit_logs")
+}
+
+model Goal {
+  id          String    @id @default(cuid())
+  targetDate  DateTime
+  targetValue Int
+  status      String    @default("active") // active | completed | failed
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  habitId String
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("goals")
+}
+
+model Streak {
+  id                String   @id @default(cuid())
+  currentStreak     Int      @default(0)
+  longestStreak     Int      @default(0)
+  lastCompletedDate String?  // ISO date YYYY-MM-DD
+  updatedAt         DateTime @updatedAt
+
+  habitId String @unique
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@map("streaks")
+}
